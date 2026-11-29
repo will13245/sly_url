@@ -45,5 +45,28 @@ services:
       timeout: 5s
       retries: 20
 
+  web:
+    build: ./web
+    container_name: sly-web
+    restart: unless-stopped
+    depends_on:
+      shlink:
+        condition: service_healthy
+    environment:
+      SHLINK_BASE_URL: http://shlink:8080
+      SHLINK_API_KEY: ${INITIAL_API_KEY}
+      WEB_PORT: ${WEB_PORT}
+    ports:
+      - "127.0.0.1:${WEB_PORT}:8501"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/health')"
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
 volumes:
   sly-db:

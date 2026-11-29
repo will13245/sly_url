@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}短链管理 - 容器化短网址服务{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>创建短链</h2>
+  <form method="post" action="{{ url_for('create') }}" class="create-form">
+    <label>
+      长链接
+      <input name="long_url" type="url" placeholder="http://localhost:9001/demo.html" required>
+    </label>
+    <label>
+      自定义短码（可选）
+      <input name="custom_slug" type="text" placeholder="promo-2026" pattern="[A-Za-z0-9_-]{3,30}">
+    </label>
+    <label>
+      有效期分钟（可选，最长 525600）
+      <input name="valid_minutes" type="number" min="1" max="525600" placeholder="60">
+    </label>
+    <button type="submit">生成短链</button>
+  </form>
+  <p class="hint">规则：仅 http/https、不允许带账号密码、自定义短码 3-30 位且不能占用系统路径。</p>
+</section>
+
+<section class="card">
+  <h2>短链列表与统计</h2>
+  {% if api_error %}
+    <p class="message error">{{ api_error }}</p>
+  {% elif short_urls %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>原链接</th>
+            <th>短码</th>
+            <th>短链</th>
+            <th>创建时间</th>
+            <th>访问次数</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in short_urls %}
+          <tr>
+            <td><a href="{{ item.long_url }}" target="_blank" rel="noreferrer">{{ item.long_url }}</a></td>
+            <td>{{ item.short_code }}</td>
+            <td>
+              <a href="{{ item.short_url }}" target="_blank" rel="noreferrer">{{ item.short_url }}</a>
+              <button class="copy" data-copy="{{ item.short_url }}">复制</button>
+            </td>
+            <td>{{ item.created_at }}</td>
+            <td>{{ item.visits }}</td>
+            <td>
+              {% if item.is_expired %}已过期{% elif item.valid_until %}有效至 {{ item.valid_until }}{% else %}长期有效{% endif %}
+              <a class="stats-link" href="{{ url_for('stats', short_code=item.short_code) }}">明细</a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p>当前还没有短链。</p>
+  {% endif %}
+</section>
+{% endblock %}
