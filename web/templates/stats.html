@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ short_code }} 访问统计 - 容器化短网址服务{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>访问统计：{{ short_code }}</h2>
+  {% if error %}
+    <p class="message error">{{ error }}</p>
+  {% else %}
+    <p class="metric">统计访问数：{{ total }}（最近 {{ visits|length }} 条明细，统计可能异步更新）</p>
+    <a href="{{ url_for('index') }}">返回列表</a>
+  {% endif %}
+</section>
+{% endblock %}

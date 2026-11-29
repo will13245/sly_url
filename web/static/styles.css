@@ -1,0 +1,28 @@
+:root {
+  color-scheme: light;
+  font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  background: #f3f6fb;
+  color: #172033;
+}
+
+body { margin: 0; }
+.page { max-width: 1080px; margin: 0 auto; padding: 32px 20px 56px; }
+.hero h1 { margin: 0 0 8px; font-size: 30px; }
+.hero p { margin: 0; color: #50607a; }
+.card { background: #fff; border: 1px solid #dbe4f0; border-radius: 14px; padding: 22px; margin-top: 20px; box-shadow: 0 8px 24px rgba(23, 32, 51, 0.06); }
+.create-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; align-items: end; }
+label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; }
+input { border: 1px solid #c6d2e3; border-radius: 10px; padding: 10px 12px; font-size: 15px; }
+button { background: #2f6df6; color: #fff; border: 0; border-radius: 10px; padding: 11px 16px; cursor: pointer; font-weight: 700; }
+button.copy { margin-left: 8px; padding: 5px 10px; font-size: 12px; }
+.hint { color: #50607a; font-size: 13px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 10px; border-bottom: 1px solid #e5ebf5; vertical-align: top; }
+th { background: #f7f9fd; }
+.metric { font-size: 20px; font-weight: 700; color: #18633b; }
+.messages { margin-top: 18px; }
+.message { border-radius: 10px; padding: 10px 12px; margin: 8px 0; }
+.message.success { background: #e7f8ef; color: #18633b; }
+.message.error { background: #fdecec; color: #9a2323; }
+.stats-link { display: inline-block; margin-left: 8px; }
