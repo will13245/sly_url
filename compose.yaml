@@ -1,0 +1,49 @@
+services:
+  db:
+    image: postgres:${POSTGRES_TAG}
+    container_name: sly-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - sly-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  shlink:
+    image: shlinkio/shlink:${SHLINK_TAG}
+    container_name: sly-shlink
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DEFAULT_DOMAIN: ${DEFAULT_DOMAIN}
+      IS_HTTPS_ENABLED: ${IS_HTTPS_ENABLED}
+      DB_DRIVER: postgres
+      DB_HOST: db
+      DB_NAME: ${POSTGRES_DB}
+      DB_USER: ${POSTGRES_USER}
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      INITIAL_API_KEY: ${INITIAL_API_KEY}
+      AUTO_RESOLVE_TITLES: "false"
+      SKIP_INITIAL_GEOLITE_DOWNLOAD: "true"
+    ports:
+      - "127.0.0.1:${SHLINK_HOST_PORT}:8080"
+    healthcheck:
+      test:
+        - CMD
+        - php
+        - -r
+        - "exit(@file_get_contents('http://127.0.0.1:8080/rest/health')===false?1:0);"
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  sly-db:
