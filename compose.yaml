@@ -45,6 +45,26 @@ services:
       timeout: 5s
       retries: 20
 
+  demo:
+    image: python:${PYTHON_TAG}
+    container_name: sly-demo
+    restart: unless-stopped
+    working_dir: /srv
+    volumes:
+      - ./scripts/demo-target:/srv:ro
+    command: ["python", "-m", "http.server", "9001"]
+    ports:
+      - "127.0.0.1:${DEMO_TARGET_PORT}:9001"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9001/demo.html')"
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
   web:
     build: ./web
     container_name: sly-web
