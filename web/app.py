@@ -21,7 +21,7 @@ def shlink_error_to_http(error: ShlinkError) -> tuple[int, str]:
         return 404, "未找到对应短链。"
     if error.status_code == 400:
         return 400, error.detail or "短链参数不合法。"
-    return 502, f"Shlink API 返回异常：{error.detail or error.title}"
+    return 502, f"Shlink API 返回异常：{error.detail or '请稍后重试'}"
 
 
 def load_short_urls() -> list[dict]:
